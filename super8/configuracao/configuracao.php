@@ -13,6 +13,7 @@ $erro = isset($_GET['erro']) ? $_GET['erro'] : null;
 
 $configAtual = ler_json(caminho_config());
 $formatoAtual = $configAtual['formato'] ?? 'rotativas';
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -47,7 +48,7 @@ $formatoAtual = $configAtual['formato'] ?? 'rotativas';
                     <label>
                         <input type="radio" name="formato" value="fixas" id="formato-fixas"
                             <?= $formatoAtual === 'fixas' ? 'checked' : '' ?>>
-                        👫 Duplas Fixas — 4 duplas definidas agora, jogam todos contra todos
+                        👫 Duplas Fixas — 4 duplas definidas agora, jogam 4 rodadas
                     </label>
                 </fieldset>
 

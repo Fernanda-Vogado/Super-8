@@ -46,6 +46,11 @@ foreach ($rodadasData['rodadas'][$indiceRodada]['partidas'] as $i => $partida) {
         exit;
     }
 
+    if ($placarA === $placarB) {
+        header('Location: rodadas.php?rodada=' . $numeroRodada . '&erro=' . urlencode('Não é permitido empate. O árbitro deve informar um vencedor.'));
+        exit;
+    }
+
     $rodadasData['rodadas'][$indiceRodada]['partidas'][$i]['placarA'] = $placarA;
     $rodadasData['rodadas'][$indiceRodada]['partidas'][$i]['placarB'] = $placarB;
 }

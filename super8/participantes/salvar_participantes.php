@@ -6,6 +6,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$arbitro = trim($_POST['arbitro'] ?? '');
+if ($arbitro === '') {
+    header('Location: cadastro.php?erro=' . urlencode('O nome do árbitro é obrigatório.'));
+    exit;
+}
+
 $participantes = [];
 for ($i = 1; $i <= 8; $i++) {
     $nome = trim($_POST["nome_$i"] ?? '');
@@ -23,7 +29,8 @@ for ($i = 1; $i <= 8; $i++) {
     ];
 }
 
-$ok = gravar_json(caminho_participantes(), ['participantes' => $participantes]);
+$dados = ['participantes' => $participantes, 'arbitro' => $arbitro];
+$ok = gravar_json(caminho_participantes(), $dados);
 
 if (!$ok) {
     header('Location: cadastro.php?erro=' . urlencode('Não foi possível salvar os dados. Verifique as permissões da pasta data/.'));

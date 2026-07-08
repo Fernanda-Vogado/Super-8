@@ -12,6 +12,7 @@ $temConfig = $config !== null;
 $temRodadas = $rodadasData && !empty($rodadasData['rodadas']);
 
 $rodadaPendente = $temRodadas ? rodada_pendente($rodadasData) : null;
+$totalRodadas = ($config && ($config['formato'] ?? 'rotativas') === 'fixas') ? 4 : 7;
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -52,7 +53,7 @@ $rodadaPendente = $temRodadas ? rodada_pendente($rodadasData) : null;
                        class="<?= $temRodadas ? '' : 'desabilitado' ?>">🎯 3. Rodadas e Placares</a>
                     <div class="status">
                         <?php if ($temRodadas): ?>
-                            <?= $rodadaPendente ? icone('pendente') . "Rodada $rodadaPendente de 7 pendente" : icone('check') . 'Todas as rodadas concluídas!' ?>
+                            <?= $rodadaPendente ? icone('pendente') . "Rodada $rodadaPendente de $totalRodadas pendente" : icone('check') . 'Todas as rodadas concluídas!' ?>
                         <?php else: ?>
                             <?= icone('pendente') ?>Rodadas ainda não geradas
                         <?php endif; ?>

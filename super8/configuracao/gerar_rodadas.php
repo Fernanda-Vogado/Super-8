@@ -22,6 +22,7 @@ if (!in_array($formato, ['rotativas', 'fixas'], true)) {
 }
 
 $config = ['formato' => $formato];
+$config['arbitro'] = trim($_POST['arbitro'] ?? '');
 
 if ($formato === 'fixas') {
     $duplas = [];

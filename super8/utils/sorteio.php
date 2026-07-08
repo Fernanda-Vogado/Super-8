@@ -7,7 +7,7 @@
  * uma vez ao longo das 7 rodadas (7 = C(8,2) / 4 pares por rodada).
  *
  * Duplas Fixas: 4 duplas se enfrentam em todos-contra-todos (3 confrontos
- * possíveis), repetindo o ciclo até completar as 7 rodadas exigidas.
+ * possíveis), repetindo o ciclo até completar as 4 rodadas exigidas.
  */
 
 function gerar_rodadas_rotativas($idsParticipantes) {
@@ -65,7 +65,7 @@ function gerar_rodadas_fixas($duplas) {
 
     $rodadas = [];
 
-    for ($r = 0; $r < 7; $r++) {
+    for ($r = 0; $r < 4; $r++) {
         $c = $confrontos[$r % 3];
 
         $partidas = [

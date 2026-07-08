@@ -5,6 +5,7 @@ require_once __DIR__ . '/../utils/icones.php';
 
 $dadosParticipantes = ler_json(caminho_participantes());
 $rodadasData = ler_json(caminho_rodadas());
+$config = ler_json(caminho_config());
 
 if (!$dadosParticipantes || !$rodadasData || empty($rodadasData['rodadas'])) {
     header('Location: ../configuracao/configuracao.php');
@@ -14,10 +15,14 @@ if (!$dadosParticipantes || !$rodadasData || empty($rodadasData['rodadas'])) {
 $participantes = $dadosParticipantes['participantes'];
 $rodadas = $rodadasData['rodadas'];
 
+$formato = $config['formato'] ?? 'rotativas';
+$totalRodadas = $formato === 'fixas' ? 4 : 7;
+$arbitro = trim($dadosParticipantes['arbitro'] ?? ($config['arbitro'] ?? ''));
+
 $pendente = rodada_pendente($rodadasData);
-$numeroSelecionado = isset($_GET['rodada']) ? (int) $_GET['rodada'] : ($pendente ?? 7);
-if ($numeroSelecionado < 1 || $numeroSelecionado > 7) {
-    $numeroSelecionado = $pendente ?? 7;
+$numeroSelecionado = isset($_GET['rodada']) ? (int) $_GET['rodada'] : ($pendente ?? $totalRodadas);
+if ($numeroSelecionado < 1 || $numeroSelecionado > $totalRodadas) {
+    $numeroSelecionado = $pendente ?? $totalRodadas;
 }
 
 $rodadaAtual = null;
@@ -76,13 +81,17 @@ function nomes_dupla($participantes, $idsArray) {
             </div>
 
             <div class="indicador-rodada">
-                🎯 Rodada <?= $numeroSelecionado ?> de 7
+                🎯 Rodada <?= $numeroSelecionado ?> de <?= $totalRodadas ?>
                 <?php if ($pendente): ?>
-                    — faltam <?= 7 - $pendente + 1 ?> rodada(s) para finalizar
+                    — faltam <?= max(0, $totalRodadas - $pendente + 1) ?> rodada(s) para finalizar
                 <?php else: ?>
                     — <?= icone('trofeu') ?> Torneio concluído!
                 <?php endif; ?>
             </div>
+
+            <?php if ($arbitro): ?>
+                <p class="status">⚖️ Árbitro: <?= htmlspecialchars($arbitro) ?></p>
+            <?php endif; ?>
 
             <form action="salvar_placar.php" method="post">
                 <input type="hidden" name="rodada" value="<?= $rodadaAtual['numero'] ?>">
